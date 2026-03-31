@@ -1,0 +1,47 @@
+{
+  "name": "project-doc-manager",
+  "version": "3.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "init-db": "tsx src/scripts/init-db.ts",
+    "seed-db": "tsx src/scripts/seed-db.ts",
+    "migrate-v2": "tsx src/scripts/migrate-v2.ts"
+  },
+  "dependencies": {
+    "next": "14.2.15",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "better-sqlite3": "9.4.3",
+    "bcrypt": "5.1.1",
+    "jsonwebtoken": "9.0.2",
+    "zod": "3.23.8",
+    "date-fns": "4.1.0",
+    "react-hook-form": "7.53.0",
+    "framer-motion": "11.0.3",
+    "lucide-react": "0.468.0",
+    "clsx": "2.1.1",
+    "tailwind-merge": "2.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "20.17.6",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@types/bcrypt": "5.0.2",
+    "@types/jsonwebtoken": "9.0.7",
+    "@types/better-sqlite3": "7.6.11",
+    "@typescript-eslint/eslint-plugin": "7.1.0",
+    "@typescript-eslint/parser": "7.1.0",
+    "eslint": "8.57.0",
+    "eslint-config-next": "14.2.15",
+    "tailwindcss": "3.4.14",
+    "postcss": "8.4.47",
+    "autoprefixer": "10.4.20",
+    "tsx": "4.19.2",
+    "vitest": "1.6.0",
+    "playwright": "1.49.0"
+  }
+}

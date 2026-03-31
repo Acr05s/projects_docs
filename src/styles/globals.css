@@ -1,0 +1,246 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-color: #0284c7;
+  --secondary-color: #64748b;
+  --background-color: #f5f5f5;
+  --text-color: #1f2937;
+  --border-color: #e5e7eb;
+  --success-color: #22c55e;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* 卡片悬停效果 */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* 表单输入焦点效果 */
+input:focus, textarea:focus, select:focus {
+  @apply ring-2 ring-primary-500 border-transparent;
+  outline: none;
+}
+
+/* 按钮基础样式 */
+.btn {
+  @apply px-4 py-2 rounded-md font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+
+.btn-primary {
+  @apply bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500;
+}
+
+.btn-secondary {
+  @apply bg-gray-200 text-gray-800 hover:bg-gray-300 focus:ring-gray-400;
+}
+
+.btn-success {
+  @apply bg-green-600 text-white hover:bg-green-700 focus:ring-green-500;
+}
+
+.btn-warning {
+  @apply bg-amber-600 text-white hover:bg-amber-700 focus:ring-amber-500;
+}
+
+.btn-danger {
+  @apply bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+}
+
+/* 模态框样式 */
+.modal-overlay {
+  @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50;
+}
+
+.modal-content {
+  @apply bg-white rounded-lg shadow-lg p-6 max-w-md w-full max-h-[90vh] overflow-y-auto;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* 加载动画 */
+.loading-spinner {
+  @apply animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-primary-500;
+}
+
+/* 通知样式 */
+.toast {
+  @apply fixed top-4 right-4 px-4 py-3 rounded-md shadow-lg z-50 max-w-sm;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.toast-success {
+  @apply bg-green-100 text-green-800;
+}
+
+.toast-error {
+  @apply bg-red-100 text-red-800;
+}
+
+.toast-warning {
+  @apply bg-amber-100 text-amber-800;
+}
+
+.toast-info {
+  @apply bg-blue-100 text-blue-800;
+}
+
+/* 表格样式 */
+table {
+  @apply w-full border-collapse;
+}
+
+th {
+  @apply px-4 py-2 text-left bg-gray-100 border-b;
+}
+
+td {
+  @apply px-4 py-2 border-b;
+}
+
+/* 响应式布局 */
+@media (max-width: 768px) {
+  .container {
+    @apply px-4;
+  }
+  
+  .sidebar {
+    @apply hidden md:block;
+  }
+  
+  .mobile-menu {
+    @apply block md:hidden;
+  }
+}
+
+/* 项目文档管理特有的样式 */
+.document-card {
+  @apply bg-white rounded-lg shadow-card p-4 card-hover;
+}
+
+.document-card:hover {
+  @apply shadow-card-hover;
+}
+
+.project-card {
+  @apply bg-white rounded-lg shadow-card p-6 card-hover;
+}
+
+.project-card:hover {
+  @apply shadow-card-hover;
+}
+
+.cycle-nav {
+  @apply flex flex-col space-y-2;
+}
+
+.cycle-nav-item {
+  @apply px-4 py-2 rounded-md transition-colors;
+}
+
+.cycle-nav-item:hover {
+  @apply bg-gray-100;
+}
+
+.cycle-nav-item.active {
+  @apply bg-primary-100 text-primary-700 font-medium;
+}
+
+/* 状态标签样式 */
+.status-badge {
+  @apply px-2 py-1 rounded-full text-xs font-medium;
+}
+
+.status-pending {
+  @apply bg-amber-100 text-amber-800;
+}
+
+.status-active {
+  @apply bg-green-100 text-green-800;
+}
+
+.status-archived {
+  @apply bg-gray-100 text-gray-800;
+}
+
+.status-rejected {
+  @apply bg-red-100 text-red-800;
+}
+
+/* 审批流程样式 */
+.approval-step {
+  @apply flex items-center space-x-4;
+}
+
+.approval-step-line {
+  @apply h-0.5 flex-1 bg-gray-200;
+}
+
+.approval-step-circle {
+  @apply w-8 h-8 rounded-full flex items-center justify-center;
+}
+
+.approval-step-circle.completed {
+  @apply bg-green-500 text-white;
+}
+
+.approval-step-circle.pending {
+  @apply bg-gray-200 text-gray-600;
+}
+
+.approval-step-circle.current {
+  @apply bg-primary-500 text-white;
+}
+
+.approval-step-circle.rejected {
+  @apply bg-red-500 text-white;
+}

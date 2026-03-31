@@ -1,0 +1,44 @@
+# 依赖包
+node_modules/
+
+# 构建产物
+.next/
+dist/
+out/
+
+# 环境变量
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 数据库文件
+data/
+
+# 日志文件
+*.log
+
+# 编辑器配置
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 操作系统文件
+Thumbs.db
+.DS_Store
+
+# 测试覆盖率
+coverage/
+
+# 临时文件
+tmp/
+temp/
+
+# 本地开发文件
+local.config.js
+
+# 备份文件
+*.bak
+*.backup
